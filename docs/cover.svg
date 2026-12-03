@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2001a"/>
+      <stop offset="1" stop-color="#8f0011"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffb300"/>
+      <stop offset="1" stop-color="#fff3c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="660" cy="90" r="150" fill="#ffffff" opacity="0.06"/>
+  <circle cx="120" cy="480" r="190" fill="#ffffff" opacity="0.06"/>
+  <!-- boiler body -->
+  <rect x="90" y="120" width="190" height="290" rx="26" fill="#ffffff"/>
+  <rect x="112" y="146" width="146" height="54" rx="10" fill="#e8e8e8"/>
+  <circle cx="140" cy="173" r="9" fill="#e2001a"/>
+  <rect x="164" y="165" width="76" height="16" rx="8" fill="#b9b9b9"/>
+  <!-- flame -->
+  <path d="M185 232 C150 280 138 304 138 332 C138 366 158 388 185 388 C212 388 232 366 232 332 C232 304 214 284 204 264 C198 280 192 286 185 286 C192 262 192 246 185 232 Z" fill="url(#flame)"/>
+  <!-- cloud connection -->
+  <path d="M300 120 C300 90 326 70 352 76 C366 52 408 52 420 82 C446 84 460 104 450 126 L306 126 C300 126 300 123 300 120 Z" fill="#ffffff" opacity="0.9"/>
+  <path d="M280 200 C320 200 340 160 372 128" fill="none" stroke="#ffffff" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round" opacity="0.8"/>
+  <text x="330" y="300" font-family="DejaVu Sans, Arial, sans-serif" font-size="92" font-weight="700" fill="#ffffff">Hoval</text>
+  <text x="330" y="380" font-family="DejaVu Sans, Arial, sans-serif" font-size="64" font-weight="400" fill="#ffffff">Connect</text>
+  <text x="332" y="438" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" fill="#ffffff" opacity="0.85">Gladys Assistant</text>
+</svg>
