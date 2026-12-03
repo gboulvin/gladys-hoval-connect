@@ -16,6 +16,10 @@ the notes of the version's GitHub Release.
 - Scene triggers `plant_error` and `operation_changed`; scene actions to run/stop a circuit, set or cancel a temporary temperature and refresh the data; a `hoval_status` dashboard widget.
 - `test_connection` configuration action; documentation in English, French, German and Spanish.
 
+### Fixed
+
+- Manifest: the e-mail configuration field now uses the `string` type (the store rejected `text`).
+
 ### Removed
 
 - The demo devices, weather provider and demo scene/widget entries of the template.
