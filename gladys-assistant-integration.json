@@ -3,177 +3,448 @@
   "type": "device",
   "name": "Hoval Connect",
   "description": {
-    "en": "Chaudières et PAC Hoval",
-    "fr": "Intégration Hoval Connect pour Gladys Assistant.",
-    "de": "Hoval Connect-Integration für Gladys Assistant.",
-    "es": "Integración de Hoval Connect para Gladys Assistant."
+    "en": "Monitor and control Hoval boilers and heat pumps through Hoval Connect",
+    "fr": "Pilotez vos chaudières et PAC Hoval via le cloud Hoval Connect",
+    "de": "Hoval Heizkessel und Wärmepumpen über Hoval Connect überwachen und steuern",
+    "es": "Supervise y controla tus calderas y bombas de calor Hoval con Hoval Connect"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-hoval-connect:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-hoval-connect/main/cover.png",
   "categories": ["climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with the e-mail and password of your Hoval Connect account (the one of the mobile app). Your plants and circuits are discovered automatically.",
+        "fr": "Connectez-vous avec l'e-mail et le mot de passe de votre compte Hoval Connect (celui de l'application mobile). Vos installations et circuits sont découverts automatiquement.",
+        "de": "Melden Sie sich mit E-Mail und Passwort Ihres Hoval-Connect-Kontos an (wie in der mobilen App). Anlagen und Kreise werden automatisch erkannt.",
+        "es": "Inicie sesión con el correo y la contraseña de su cuenta Hoval Connect (la de la aplicación móvil). Sus instalaciones y circuitos se detectan automáticamente."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "text",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the Hoval cloud is read, in seconds. Hoval asks for 15 minutes at the very least.",
+        "fr": "Fréquence de lecture du cloud Hoval, en secondes. Hoval demande 15 minutes au minimum.",
+        "de": "Wie oft die Hoval-Cloud gelesen wird, in Sekunden. Hoval verlangt mindestens 15 Minuten.",
+        "es": "Frecuencia de lectura de la nube de Hoval, en segundos. Hoval pide 15 minutos como mínimo."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 900,
+      "min": 900,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 45
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "plant_error",
+      "label": {
+        "en": "Hoval fault reported",
+        "fr": "Défaut Hoval signalé",
+        "de": "Hoval-Störung gemeldet",
+        "es": "Fallo de Hoval notificado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A new fault was reported by a Hoval installation.",
+        "fr": "Une installation Hoval signale un nouveau défaut.",
+        "de": "Eine Hoval-Anlage meldet eine neue Störung.",
+        "es": "Una instalación Hoval notifica un nuevo fallo."
+      },
+      "variables": [
+        {
+          "key": "plant",
+          "type": "string",
+          "label": {
+            "en": "Installation",
+            "fr": "Installation",
+            "de": "Anlage",
+            "es": "Instalación"
+          }
+        },
+        {
+          "key": "description",
+          "type": "string",
+          "label": {
+            "en": "Description",
+            "fr": "Description",
+            "de": "Beschreibung",
+            "es": "Descripción"
+          }
+        },
+        {
+          "key": "code",
+          "type": "string",
+          "label": {
+            "en": "Fault code",
+            "fr": "Code du défaut",
+            "de": "Störungscode",
+            "es": "Código del fallo"
+          }
+        },
+        {
+          "key": "event_type",
+          "type": "string",
+          "label": {
+            "en": "Event type",
+            "fr": "Type d'événement",
+            "de": "Ereignistyp",
+            "es": "Tipo de evento"
+          }
+        }
+      ]
+    },
+    {
+      "key": "operation_changed",
+      "label": {
+        "en": "Circuit program changed",
+        "fr": "Programme d'un circuit changé",
+        "de": "Programm eines Kreises geändert",
+        "es": "Programa de un circuito cambiado"
+      },
+      "description": {
+        "en": "A circuit switched program (running, standby, schedule...).",
+        "fr": "Un circuit a changé de programme (marche, veille, horaire...).",
+        "de": "Ein Kreis hat das Programm gewechselt (Betrieb, Standby, Zeitprogramm...).",
+        "es": "Un circuito cambió de programa (marcha, espera, horario...)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Circuit",
+            "fr": "Circuit",
+            "de": "Kreis",
+            "es": "Circuito"
+          },
+          "required": false
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "device",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Circuit",
+            "fr": "Circuit",
+            "de": "Kreis",
+            "es": "Circuito"
+          }
+        },
+        {
+          "key": "program",
+          "type": "string",
+          "label": {
+            "en": "New program",
+            "fr": "Nouveau programme",
+            "de": "Neues Programm",
+            "es": "Nuevo programa"
+          }
+        },
+        {
+          "key": "previous_program",
+          "type": "string",
+          "label": {
+            "en": "Previous program",
+            "fr": "Programme précédent",
+            "de": "Vorheriges Programm",
+            "es": "Programa anterior"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_operation",
+      "label": {
+        "en": "Run or stop a circuit",
+        "fr": "Mettre un circuit en marche ou en veille",
+        "de": "Kreis ein- oder ausschalten",
+        "es": "Poner un circuito en marcha o en espera"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Switch a heating, hot water or ventilation circuit between running and standby.",
+        "fr": "Fait passer un circuit chauffage, eau chaude ou ventilation entre marche et veille.",
+        "de": "Schaltet einen Heiz-, Warmwasser- oder Lüftungskreis zwischen Betrieb und Standby.",
+        "es": "Cambia un circuito de calefacción, agua caliente o ventilación entre marcha y espera."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Circuit",
+            "fr": "Circuit",
+            "de": "Kreis",
+            "es": "Circuito"
+          },
+          "required": true
+        },
+        {
+          "key": "operation",
+          "type": "select",
+          "label": {
+            "en": "Operation",
+            "fr": "Fonctionnement",
+            "de": "Betrieb",
+            "es": "Funcionamiento"
+          },
+          "required": true,
+          "default": "running",
+          "options": [
+            {
+              "value": "running",
+              "label": {
+                "en": "Running (time program)",
+                "fr": "Marche (programme horaire)",
+                "de": "Betrieb (Zeitprogramm)",
+                "es": "Marcha (programa horario)"
+              }
+            },
+            {
+              "value": "standby",
+              "label": {
+                "en": "Standby",
+                "fr": "Veille",
+                "de": "Standby",
+                "es": "Espera"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "applied",
+          "type": "boolean",
+          "label": {
+            "en": "Applied",
+            "fr": "Appliqué",
+            "de": "Angewendet",
+            "es": "Aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_temporary_temperature",
+      "label": {
+        "en": "Set a temporary temperature",
+        "fr": "Définir une température temporaire",
+        "de": "Temporäre Temperatur festlegen",
+        "es": "Fijar una temperatura temporal"
+      },
+      "description": {
+        "en": "Override the setpoint of a heating or hot water circuit for some hours.",
+        "fr": "Force la consigne d'un circuit chauffage ou eau chaude pendant quelques heures.",
+        "de": "Überschreibt den Sollwert eines Heiz- oder Warmwasserkreises für einige Stunden.",
+        "es": "Fuerza la consigna de un circuito de calefacción o agua caliente durante unas horas."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Circuit",
+            "fr": "Circuit",
+            "de": "Kreis",
+            "es": "Circuito"
+          },
+          "required": true
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          },
+          "required": true,
+          "default": 21,
+          "min": 5,
+          "max": 70
+        },
+        {
+          "key": "hours",
+          "type": "number",
+          "label": {
+            "en": "Duration (hours, 0 = until the end of the phase)",
+            "fr": "Durée (heures, 0 = jusqu'à la fin de la phase)",
+            "de": "Dauer (Stunden, 0 = bis Phasenende)",
+            "es": "Duración (horas, 0 = hasta el fin de la fase)"
+          },
+          "required": false,
+          "default": 0,
+          "min": 0,
+          "max": 24
+        }
+      ],
+      "outputs": [
+        {
+          "key": "applied",
+          "type": "boolean",
+          "label": {
+            "en": "Applied",
+            "fr": "Appliqué",
+            "de": "Angewendet",
+            "es": "Aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cancel_temporary_change",
+      "label": {
+        "en": "Cancel the temporary temperature",
+        "fr": "Annuler la température temporaire",
+        "de": "Temporäre Temperatur aufheben",
+        "es": "Cancelar la temperatura temporal"
+      },
+      "description": {
+        "en": "Resume the normal time program of a circuit.",
+        "fr": "Reprend le programme horaire normal d'un circuit.",
+        "de": "Setzt das normale Zeitprogramm eines Kreises fort.",
+        "es": "Reanuda el programa horario normal de un circuito."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Circuit",
+            "fr": "Circuit",
+            "de": "Kreis",
+            "es": "Circuito"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "applied",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Applied",
+            "fr": "Appliqué",
+            "de": "Angewendet",
+            "es": "Aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_data",
+      "label": {
+        "en": "Refresh Hoval data",
+        "fr": "Actualiser les données Hoval",
+        "de": "Hoval-Daten aktualisieren",
+        "es": "Actualizar los datos de Hoval"
+      },
+      "description": {
+        "en": "Read the Hoval cloud right now.",
+        "fr": "Lit le cloud Hoval immédiatement.",
+        "de": "Liest die Hoval-Cloud sofort.",
+        "es": "Lee la nube de Hoval ahora mismo."
+      },
+      "timeout_seconds": 60,
+      "outputs": [
+        {
+          "key": "circuits",
+          "type": "number",
+          "label": {
+            "en": "Circuits found",
+            "fr": "Circuits trouvés",
+            "de": "Gefundene Kreise",
+            "es": "Circuitos encontrados"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "hoval_status",
+      "label": {
+        "en": "Hoval installation",
+        "fr": "Installation Hoval",
+        "de": "Hoval-Anlage",
+        "es": "Instalación Hoval"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Live temperatures of the circuits, cloud connection and active faults.",
+        "fr": "Températures des circuits en direct, connexion au cloud et défauts actifs.",
+        "de": "Aktuelle Kreistemperaturen, Cloud-Verbindung und aktive Störungen.",
+        "es": "Temperaturas de los circuitos en vivo, conexión a la nube y fallos activos."
+      },
+      "icon": "flame",
+      "action_timeout_seconds": 60
     }
   ]
 }

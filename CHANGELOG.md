@@ -12,6 +12,12 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Hoval Connect integration, created from the Gladys JavaScript template.
+- Hoval Connect integration: heating, hot water, boiler/heat pump, buffer tank and HomeVent circuits discovered from the Hoval cloud, with their temperatures, humidity and an operation (running/standby) switch.
+- Scene triggers `plant_error` and `operation_changed`; scene actions to run/stop a circuit, set or cancel a temporary temperature and refresh the data; a `hoval_status` dashboard widget.
+- `test_connection` configuration action; documentation in English, French, German and Spanish.
+
+### Removed
+
+- The demo devices, weather provider and demo scene/widget entries of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-hoval-connect/commits/main
