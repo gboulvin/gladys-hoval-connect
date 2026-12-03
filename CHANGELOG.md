@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-03
+
 ### Added
 
 - Hoval Connect integration: heating, hot water, boiler/heat pump, buffer tank and HomeVent circuits discovered from the Hoval cloud, with their temperatures, humidity and an operation (running/standby) switch.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, weather provider and demo scene/widget entries of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-hoval-connect/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-hoval-connect/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-hoval-connect/releases/tag/v1.1.0

@@ -8,8 +8,8 @@
     "de": "Hoval Heizkessel und Wärmepumpen über Hoval Connect überwachen und steuern",
     "es": "Supervise y controla tus calderas y bombas de calor Hoval con Hoval Connect"
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-hoval-connect:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-hoval-connect:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-hoval-connect/main/cover.png",
   "categories": ["climate"],
